@@ -1,13 +1,14 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10.2pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[left=0.6in,right=0.6in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage[left=0.55in,right=0.55in,top=0.42in,bottom=0.42in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{ragged2e}
+\usepackage{microtype}
 \usepackage[scaled=0.92]{helvet}
 
 \definecolor{navy}{HTML}{1F3A5F}
@@ -21,27 +22,28 @@
 \setlength{\parindent}{0pt}
 \renewcommand{\familydefault}{\sfdefault}
 \color{dark}
-\linespread{1.08}
+\linespread{1.05}
 
-% ---- Section headers: bold navy caps + rule underneath ----
+% ---- Section headers: bold navy + subtle rule ----
 \titleformat{\section}
   {\large\bfseries\color{navy}}{}{0pt}{}
   [{\color{navy!40}\titlerule[1pt]}]
-\titlespacing{\section}{0pt}{13pt}{7pt}
+\titlespacing{\section}{0pt}{10pt}{5pt}
 
-% ---- Tight bullet lists ----
-\setlist[itemize]{leftmargin=13pt, itemsep=2.6pt, topsep=2pt, parsep=0pt, partopsep=0pt, label=\textbullet}
+% ---- Clean tight bullet lists ----
+\setlist[itemize]{leftmargin=13pt, itemsep=1.9pt, topsep=1.8pt, parsep=0pt, partopsep=0pt, label=\textbullet}
 
-% ---- Job / role header: bold title left, italic gray date right ----
+% ---- Role header: bold title left, italic gray date right ----
 \newcommand{\role}[2]{%
   \noindent\textbf{#1}\hfill\textit{\textcolor{midgray}{#2}}\par\vspace{1pt}
 }
 \newcommand{\subline}[1]{%
-  \noindent\textit{\textcolor{midgray}{#1}}\par\vspace{2pt}
+  \noindent\textit{\textcolor{midgray}{#1}}\par\vspace{1.8pt}
 }
+
 % ---- Skills row: bold navy label + text ----
 \newcommand{\skillrow}[2]{%
-  \noindent\textbf{\textcolor{navy}{#1:}} #2\par\vspace{5pt}
+  \noindent\textbf{\textcolor{navy}{#1:}} #2\par\vspace{3.3pt}
 }
 
 \begin{document}
@@ -49,10 +51,11 @@
 % ================= HEADER =================
 \begin{center}
   {\fontsize{23}{26}\selectfont\bfseries\textcolor{navy}{LOVESH NAGAR}}\\[3pt]
-  {\textcolor{midgray}{Linux System Administrator | Junior DevOps Engineer}}\\[5pt]
-  \footnotesize Jaipur, Rajasthan - 302015~$\vert$6350458087$\vert$\href{mailto:nagarlavish99@gmail.com}{nagarlavish99@gmail.com}$\vert$\href{https://www.linkedin.com/in/lovesh-nagar}{linkedin.com/in/lovesh-nagar}$\vert$~\href{https://github.com/lovesh-nagar}{github.com/lovesh-nagar}
+  {\textcolor{midgray}{\textbf{Linux System Administrator L2} $\vert$ DevOps, Cloud \& AI Infrastructure}}\\[4pt]
+  \footnotesize
+  Jaipur, Rajasthan -- 302015~$\vert$~+91-6350458087~$\vert$~\href{mailto:nagarlavish99@gmail.com}{nagarlavish99@gmail.com}~$\vert$~\href{https://www.linkedin.com/in/lovesh-nagar}{linkedin.com/in/lovesh-nagar}~$\vert$~\href{https://github.com/lovesh-nagar}{github.com/lovesh-nagar}~$\vert$~\href{https://loveshportfolio.netlify.app/}{loveshportfolio.netlify.app}
 \end{center}
-\vspace{-8pt}
+\vspace{-7pt}
 {\color{gray!50}\hrule}
 \vspace{2pt}
 
@@ -60,57 +63,65 @@
 \section*{Professional Summary}
 \justifying
 \small
-Linux System Administrator with 1.5+ years of experience deploying production applications and managing Apache/Nginx, Proxmox, and DNS/email infrastructure. Hands-on with Docker --- installation, troubleshooting, and container-based production deployments --- and with building/extending GitHub Actions CI/CD pipelines. Working knowledge of container orchestration fundamentals (Kubernetes/Minikube, Ingress), core AWS services, and Azure basics. Actively growing into Junior DevOps and Cloud Support roles on a strong Linux administration and automation foundation.
+RHCSA- and EX188-certified \textbf{L2 Linux System Administrator} with 2+ years of production experience across AlmaLinux, CloudLinux, Ubuntu, RHEL, and CentOS environments. Experienced in supporting 50+ monitored servers, deploying 50+ web applications, managing Proxmox VE virtualization (including 12-VM migration support), Acronis backups, web hosting stacks (WHM/cPanel, Plesk, Nginx, Apache, LiteSpeed), and AWS/Azure infrastructure. Skilled in Docker, GitHub Actions CI/CD, self-hosted \textbf{n8n server provisioning}, \textbf{Ollama/Llama} LLM setup, and \textbf{OpenCode + NVIDIA Nemotron API} integration for AI-assisted Linux deployment and task automation. Foundational experience in \textbf{Windows Server} administration (IIS, SolidCP, MSSQL, RDP, Event Viewer).
 
 % ================= EXPERIENCE =================
 \section*{Professional Experience}
 \small
 
-\role{CloudTechTiq Pvt.\ Ltd.\ --- Linux System Administrator (Junior DevOps)}{Sept 2024 -- Present}
-\subline{Jaipur, India}
+\role{HAPIH HOST --- Linux System Administrator L2}{Oct 2026 -- Present}
+\subline{Jaipur, Rajasthan, India $\vert$ Full-time, On-site}
 \begin{itemize}
-  \item Deployed and maintained production-ready applications built in Node.js, Python (Uvicorn), Laravel, and React across Apache/Nginx and PM2-managed environments
-  \item Installed and configured \textbf{Docker} on production Linux servers; containerized select Node.js and Python services for consistent, isolated deployments
-  \item Troubleshot \textbf{container-level issues} --- networking, volume mounts, and resource limits --- to minimize deployment downtime
-  \item Built and extended \textbf{GitHub Actions CI/CD} workflows, resolving pipeline and build failures to streamline deployment from commit to production
-  \item Diagnosed and resolved email deliverability issues using DNS records (SPF, DKIM, DMARC)
-  \item Configured and managed virtual machines in Proxmox VE
-  \item Set up and maintained daily/weekly backup solutions for disaster recovery
-  \item Performed regular log monitoring, troubleshooting, and server patching to ensure system stability
+  \item Administered production Linux servers across \textbf{AlmaLinux, CloudLinux, Ubuntu, and CentOS}, handling user/SSH management, permissions, systemd services, cron jobs, package management, OS updates, and L2/L3 root cause analysis (RCA) for CPU, RAM, disk, boot, filesystem, and network incidents.
+  \item Managed web hosting and security stacks including \textbf{WHM/cPanel, Plesk, Apache, Nginx, LiteSpeed, PHP-FPM, CloudLinux, Imunify360, and Cloudflare}; executed website migrations, SSL renewals, reverse proxy setups, and DNS/email records (\textbf{SPF, DKIM, DMARC}).
+  \item Installed and configured \textbf{OpenCode} on Linux servers, integrating it with the \textbf{NVIDIA Nemotron API} alongside \textbf{Ollama/Llama} model setups and API workflows to enable AI-assisted infrastructure operations and server management.
+  \item Automated repetitive Linux server tasks and end-to-end application deployments (including \textbf{Node.js} projects) through prompt-driven \textbf{OpenCode} workflows, reducing manual deployment effort and accelerating delivery.
+  \item Provisioned and configured self-hosted \textbf{n8n} servers on Linux infrastructure (environment setup, reverse proxy routing, SSL, and service uptime management --- server setup only, excluding workflow/pipeline authoring).
+  \item Managed \textbf{Proxmox VE} virtualization (VM lifecycle, storage, networking, and migrations supporting 12 VMs), \textbf{Acronis} backup monitoring/restoration/verification, and disaster recovery readiness.
+  \item Handled \textbf{Windows Server} setup and foundational L1/L2 administration, including \textbf{IIS}, \textbf{SolidCP} control panel, \textbf{MSSQL} services, RDP access, Event Viewer diagnostics, resource monitoring, and basic service troubleshooting.
+  \item Operated cloud workloads on \textbf{AWS} (EC2, S3, EBS, VPC, IAM, Security Groups, CloudWatch) and \textbf{Azure} (VMs, VNet, Storage, NSG, Azure Monitor), along with MySQL/MariaDB backup, restore, permissions, and migrations.
+  \item Deployed Node.js and Python services with Docker, Docker Compose, Git/GitHub, and systemd; supported SLA-based escalated tickets, server migrations, service recovery, and \textbf{Prometheus/Grafana} monitoring across 50+ servers.
 \end{itemize}
 
-\role{GRRAS Solutions --- Linux Intern}{May 2024 -- Sept 2024}
-\subline{Jaipur, India}
+\vspace{2.5pt}
+\role{CloudTechtiq Technologies Private Limited --- L2 / Linux System Administrator}{Sept 2024 -- Nov 2026}
+\subline{Jaipur, Rajasthan, India $\vert$ Full-time, On-site (L2: Sept 2025 -- Nov 2026; Linux System Administrator: Sept 2024 -- Sept 2025)}
 \begin{itemize}
-  \item Installed and configured LAMP stack, deployed WordPress websites
-  \item Deployed Laravel and Magento applications; configured databases, cron jobs, and SSL
-  \item Gained practical experience with Docker volumes, partitions, and logical volumes (LVM)
-  \item Set up DNS servers, handled log monitoring, SSH configuration, and cron automation
-  \item Practiced server security, service hardening, and network troubleshooting
+  \item Deployed and maintained production applications in Node.js, Python (Uvicorn), Laravel, React.js/MERN, and WordPress/CMS across Apache, Nginx, WHM/cPanel, PM2, and reverse proxy environments.
+  \item Installed and configured \textbf{Docker} on production Linux servers; containerized select Node.js and Python services and resolved container-level networking, volume mount, and resource-limit issues to minimize downtime.
+  \item Built, extended, and debugged \textbf{GitHub Actions CI/CD} workflows, resolving build and deployment failures from commit to production.
+  \item Diagnosed and fixed production incidents including HTTP 500 errors, database connection failures, permission issues, SSL/HTTPS misconfigurations, and email deliverability issues (SPF, DKIM, DMARC).
+  \item Installed, configured, and tuned \textbf{MySQL, MariaDB, PostgreSQL, and MongoDB}; managed file sharing and networking services including \textbf{NFS, Samba, FTP, DNS}, and firewalls.
+  \item Managed AWS-hosted application environments (EC2, S3, RDS, IAM, VPC), Proxmox VE VMs, daily/weekly backups, OS patching, and routine log monitoring.
 \end{itemize}
 
-\role{Learn N Prep --- Digital Marketing Executive (Freelance)}{Sept 2023 -- May 2024}
-\subline{Kota, India}
+\vspace{2.5pt}
+\role{Grras Solutions (P) Ltd.\ --- Linux System Administrator Intern}{May 2024 -- Sept 2024}
+\subline{Jaipur, Rajasthan, India $\vert$ Internship, On-site}
 \begin{itemize}
-  \item Managed Google Ads, Facebook Ads, and created SEO-rich content for YouTube and blogs
-  \item Performed basic server-side website updates; collaborated with the technical team on site deployments
+  \item Installed and configured LAMP stacks and deployed WordPress, Laravel, and Magento applications including database setup, SSL certificates, and cron automation.
+  \item Worked hands-on with Docker volumes, disk partitioning, Logical Volume Management (LVM), DNS setup, SSH hardening, log monitoring, service hardening, and network troubleshooting.
 \end{itemize}
 
-% ================= SKILLS =================
+\vspace{2.5pt}
+\role{Learn n Prep --- Digital Marketing Executive}{Sept 2023 -- May 2024}
+\subline{Kota, Rajasthan, India $\vert$ On-site}
+\begin{itemize}
+  \item Performed basic server-side website updates in coordination with the technical team during deployments, alongside managing Google Ads, Facebook Ads, and SEO content.
+\end{itemize}
+
+% ================= TECHNICAL SKILLS =================
 \section*{Technical Skills}
 \small
-\skillrow{Operating Systems}{RHEL, CentOS, Ubuntu}
-\skillrow{Web Servers}{Apache, Nginx, LiteSpeed}
-\skillrow{Containers \& Orchestration}{Docker, Docker Compose, Kubernetes fundamentals (Minikube), Ingress, Kubernetes networking (Services, CNI basics)}
-\skillrow{CI/CD \& Version Control}{Git, GitHub, GitHub Actions, CI/CD pipeline build \& troubleshooting}
-\skillrow{Monitoring}{Prometheus, Grafana}
-\skillrow{Cloud -- AWS (core services)}{EC2, S3, IAM, VPC, RDS, Route 53, ELB/ALB (load balancing methods --- round robin, least outstanding requests, path/host-based routing), ECS \& ECR, Lambda, CloudWatch, SNS/SQS, Auto Scaling}
-\skillrow{Cloud -- Azure (basics)}{Virtual Machines (VMs), Azure Active Directory (Entra ID)}
-\skillrow{Scripting}{Bash}
-\skillrow{Databases}{MySQL, MariaDB, PostgreSQL, MongoDB}
-\skillrow{Control Panels}{cPanel, Plesk, WHM}
-\skillrow{Virtualization}{Proxmox VE}
-\skillrow{Networking}{DNS, SSH, FTP, Crontab}
+\skillrow{Operating Systems}{AlmaLinux, CloudLinux, Ubuntu, RHEL, CentOS; Windows Server (Foundational --- IIS, SolidCP, MSSQL, RDP, Event Viewer)}
+\skillrow{Web Servers \& Hosting Panels}{Nginx, Apache, LiteSpeed, PHP-FPM, PM2, Uvicorn, LAMP, IIS (basics); WHM, cPanel, Plesk, SolidCP}
+\skillrow{AI Infrastructure \& Automation}{\textbf{OpenCode} (server setup \& \textbf{NVIDIA Nemotron API} integration), \textbf{Ollama/Llama} LLM setup, Self-Hosted \textbf{n8n} Server Setup, Bash Scripting, Crontab}
+\skillrow{Containers \& CI/CD}{Docker, Docker Compose, Kubernetes Fundamentals (Minikube, Ingress, Services, CNI basics), Git, GitHub, GitHub Actions}
+\skillrow{Virtualization, Storage \& Backup}{Proxmox VE (VMs, storage, networking, migrations), LVM, Disk Partitioning, NFS, Samba, \textbf{Acronis} Backup \& DR}
+\skillrow{Security \& Edge}{CloudLinux, Imunify360, Cloudflare, Firewall Rules, SSH Key-Based Auth, SSL/TLS, OS Patching, Hardening}
+\skillrow{Databases}{MySQL, Percona MySQL 8.0 (Master-Slave Replication), MariaDB, PostgreSQL, MongoDB, MSSQL (basic service admin)}
+\skillrow{Cloud Platforms}{AWS (EC2, S3, EBS, VPC, IAM, RDS, Route 53, ELB/ALB, Security Groups, ECS, ECR, Lambda, CloudWatch, SNS/SQS, Auto Scaling); Azure (VMs, VNet, Storage, NSG, Azure Monitor, Azure SQL basics)}
+\skillrow{Monitoring, DNS \& Networking}{Prometheus, Grafana, Log Analysis, RCA, SLA Incident Handling, DNS (SPF, DKIM, DMARC), Reverse Proxy, SSH, FTP}
 
 % ================= PROJECTS =================
 \section*{Key Projects}
@@ -119,54 +130,39 @@ Linux System Administrator with 1.5+ years of experience deploying production ap
 \role{DevBoard --- Three-Tier Containerized Application (React / Go / PostgreSQL)}{}
 \href{https://github.com/lovesh-nagar/Devboard-three-tier-application}{github.com/lovesh-nagar/Devboard-three-tier-application}
 \begin{itemize}
-  \item Built and containerized a 3-tier app --- React/Vite frontend, Go REST API backend, PostgreSQL database --- with a dedicated Dockerfile per service
-  \item Orchestrated the stack with \textbf{Docker Compose}: health-check-based service dependencies, named volumes for data persistence, a custom bridge network, and .env-driven configuration
-  \item Designed a \textbf{GitHub Actions CI/CD pipeline}: automated lint \& test (ESLint, Go vet/test), Docker image build and push to Docker Hub, and CD deployment via a self-hosted runner (docker compose pull \&\& up -d)
-  \item Added a Makefile to automate common operations (setup, up, down, logs, reset, smoke test)
+  \item Built and containerized a 3-tier stack --- React/Vite frontend, Go REST API backend, and PostgreSQL database --- with dedicated Dockerfiles per service and \textbf{Docker Compose} (health-check dependencies, named volumes, custom bridge network, \texttt{.env} config).
+  \item Implemented a \textbf{GitHub Actions CI/CD pipeline}: automated lint/test (ESLint, Go vet/test), Docker image build/push to Docker Hub, and CD deployment via a self-hosted runner (\texttt{docker compose pull \&\& up -d}), plus a \texttt{Makefile} for setup, logs, reset, and smoke tests.
 \end{itemize}
 
+\vspace{2pt}
 \role{MySQL Master-Slave Replication --- Percona MySQL 8.0 on Ubuntu}{}
 \begin{itemize}
-  \item Implemented production-grade MySQL Master-Slave replication across two Ubuntu servers using Percona MySQL 8.0 for high availability, read/write separation, and disaster recovery
-  \item Configured \textbf{binary logging}, row-based replication, relay logs, a dedicated replication user, and a read-only slave replica
-  \item Resolved MySQL 8.0 authentication issues, replication permission errors, sync failures, and binlog position misconfigurations
-  \item Validated replication with a live database, confirming healthy Slave\_IO/SQL\_Running status with zero replication lag
+  \item Implemented Master-Slave replication across two Ubuntu servers using Percona MySQL 8.0 for high availability, read/write separation, and disaster recovery using binary logging, row-based replication, relay logs, and a read-only replica.
+  \item Resolved MySQL 8.0 authentication, privilege, sync, and binlog position issues; validated live replication with healthy \texttt{Slave\_IO\_Running} / \texttt{Slave\_SQL\_Running} status and zero replication lag.
 \end{itemize}
 
-\textit{\textcolor{midgray}{Other Achievements}}
+% ================= OPERATIONAL HIGHLIGHTS =================
+\section*{Operational Highlights}
+\small
 \begin{itemize}
-  \item Deployed 15+ real-world applications (Laravel, Node.js, Python, React) on Linux servers
-  \item Implemented real-time monitoring with Prometheus \& Grafana for performance tracking
-  \item Hardened servers with firewall rules, SSH key-based access, and cron auditing
-  \item Managed WHM/cPanel environments for clients: domain management, SSL, backups, and email
-  \item Automated backups and system health checks using Bash scripts and cron jobs
-  \item Handled direct client support: tickets, deployments, and post-deployment fixes
+  \item Supported \textbf{Prometheus \& Grafana} monitoring across \textbf{50+ servers} and deployed \textbf{50+ production applications} (Laravel, Node.js, Python, React).
+  \item Contributed to virtualization and infrastructure migrations involving \textbf{12 Proxmox VE VMs} with minimal disruption.
+  \item Automated routine backups, health checks, and Node.js deployments using Bash scripts, cron jobs, and OpenCode + Nemotron workflows.
+  \item Managed direct client escalations, SLA-driven tickets, planned deployments, and post-deployment remediation.
 \end{itemize}
 
 % ================= CERTIFICATIONS =================
 \section*{Certifications}
 \small
 \begin{itemize}
-  \item Red Hat Certified System Administrator (RHCSA) --- Certification ID: 240-200-170
-  \item Red Hat Certified Specialist in Containers (EX188) --- Certification ID: 240-200-170
+  \item \textbf{Red Hat Certified Specialist in Containers (EX188)} --- ID: 240-200-170 $\vert$ Feb 2025 -- Feb 2028 $\vert$ \href{https://www.credly.com/badges/755b253c-17e0-4014-8052-4cd39d4fd162/linked_in_profile}{Credly Badge}
+  \item \textbf{Red Hat Certified System Administrator (RHCSA)} --- ID: 240-200-170 $\vert$ Oct 2024 -- Oct 2027 $\vert$ \href{https://www.credly.com/badges/e64a7ad9-008a-4e68-9e38-86cc142e357e/linked_in_profile}{Credly Badge}
 \end{itemize}
 
 % ================= EDUCATION =================
 \section*{Education}
 \small
-\role{B.A B.Ed --- Pandit Deendayal Upadhyaya Shekhawati University}{2021 -- 2025}
-\role{DevOps Course --- GRRAS Institute}{}
-
-% ================= CORE STRENGTHS =================
-\section*{Core Strengths}
-\small
-\begin{itemize}
-  \item Strong Linux fundamentals \& scripting
-  \item Growing DevOps skill set --- Docker, CI/CD, Kubernetes fundamentals, AWS \& Azure basics
-  \item Client communication and issue resolution
-  \item Quick learner with adaptability to new tools
-  \item Troubleshooting under pressure
-  \item Attention to detail and documentation skills
-\end{itemize}
+\role{B.A.\ B.Ed.\ --- Pandit Deendayal Upadhyaya Shekhawati University}{2021 -- 2025}
+\role{DevOps Training Program --- Grras Solutions (P) Ltd.}{}
 
 \end{document}
